@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartSpend - Transaction Categorizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3b82f6;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 min-h-screen">
+    <!-- Header -->
+    <div class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 py-6">
+            <div class="flex items-center justify-between flex-wrap gap-4">
+                <div class="flex items-center space-x-3">
+                    <div class="bg-gradient-to-br from-blue-500 to-purple-600 p-3 rounded-xl">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                            SmartSpend
+                        </h1>
+                        <p class="text-sm text-gray-600">AI-Powered Transaction Categorization</p>
+                    </div>
+                </div>
+                <div id="status" class="flex items-center space-x-2 bg-gray-100 px-4 py-2 rounded-full">
+                    <div class="w-2 h-2 bg-gray-400 rounded-full"></div>
+                    <span class="text-sm font-medium text-gray-600">Connecting...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Input Section -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Input Card -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">
+                        Enter Transaction Message
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <textarea
+                            id="messageInput"
+                            placeholder="Example: ₹450 spent at Zomato via GPay"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 outline-none transition-all resize-none"
+                            rows="4"
+                        ></textarea>
+                        
+                        <div class="flex space-x-3">
+                            <button
+                                id="predictBtn"
+                                onclick="predict()"
+                                class="flex-1 py-3 px-6 rounded-xl font-semibold text-white bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 shadow-lg hover:shadow-xl transition-all flex items-center justify-center space-x-2"
+                            >
+                                <span>Categorize Transaction</span>
+                            </button>
+                            
+                            <button
+                                onclick="clearAll()"
+                                class="px-6 py-3 border-2 border-gray-300 rounded-xl font-semibold text-gray-700 hover:bg-gray-50 transition-all"
+                            >
+                                Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Sample Messages -->
+                    <div class="mt-6">
+                        <p class="text-sm font-medium text-gray-600 mb-3">Try sample messages:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="sampleMessages"></div>
+                    </div>
+                </div>
+
+                <!-- Result Card -->
+                <div id="resultCard" class="hidden bg-white rounded-2xl shadow-lg border border-gray-200 p-6 fade-in">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">Prediction Result</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-200">
+                            <p class="text-sm text-gray-600 mb-1">Transaction Message:</p>
+                            <p id="resultMessage" class="text-gray-800 font-medium"></p>
+                        </div>
+
+                        <div class="flex items-center justify-between p-6 bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl border-2 border-blue-200">
+                            <div class="flex items-center space-x-4">
+                                <div id="resultIcon" class="text-5xl"></div>
+                                <div>
+                                    <p class="text-sm text-gray-600">Category</p>
+                                    <p id="resultCategory" class="text-3xl font-bold text-gray-800"></p>
+                                </div>
+                            </div>
+                            
+                            <div class="text-right">
+                                <p class="text-sm text-gray-600">Confidence</p>
+                                <p id="resultConfidence" class="text-3xl font-bold"></p>
+                            </div>
+                        </div>
+
+                        <!-- Confidence Bar -->
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-gray-600">Prediction Confidence</span>
+                                <span id="confidenceLabel" class="font-semibold"></span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden">
+                                <div id="confidenceBar" class="h-full transition-all duration-1000"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Categories Card -->
+                <div class="bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Categories</h3>
+                    <div id="categoriesList" class="space-y-2"></div>
+                </div>
+
+                <!-- History Card -->
+                <div id="historyCard" class="hidden bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Recent Predictions</h3>
+                    <div id="historyList" class="space-y-3 max-h-96 overflow-y-auto"></div>
+                </div>
+
+                <!-- Info Card -->
+                <div class="bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl shadow-lg p-6 text-white">
+                    <h3 class="text-lg font-semibold mb-2">How it works</h3>
+                    <p class="text-sm text-blue-100">
+                        SmartSpend uses a fine-tuned DistilBERT model to automatically categorize your 
+                        transaction messages. Simply paste your UPI or bank SMS, and get instant categorization 
+                        with confidence scores.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000';
+        const history = [];
+        
+        const categoryIcons = {
+            'Food': '🍔',
+            'Shopping': '🛍️',
+            'Utilities': '⚡',
+            'Travel': '🚗',
+            'Transfers': '💸',
+            'Income': '💰',
+            'Others': '📦'
+        };
+
+        const categoryColors = {
+            'Food': 'bg-orange-100 text-orange-700 border-orange-300',
+            'Shopping': 'bg-pink-100 text-pink-700 border-pink-300',
+            'Utilities': 'bg-yellow-100 text-yellow-700 border-yellow-300',
+            'Travel': 'bg-blue-100 text-blue-700 border-blue-300',
+            'Transfers': 'bg-purple-100 text-purple-700 border-purple-300',
+            'Income': 'bg-green-100 text-green-700 border-green-300',
+            'Others': 'bg-gray-100 text-gray-700 border-gray-300'
+        };
+
+        const sampleMessages = [
+            "₹450 spent at Zomato via GPay",
+            "You received ₹5000 from Rahul Kumar via UPI",
+            "₹1200 paid to Amazon India",
+            "₹85 paid to Ola for ride booking",
+            "₹2500 electricity bill paid",
+            "₹10000 transferred to Savings Account"
+        ];
+
+        // Initialize
+        window.onload = async () => {
+            renderSampleMessages();
+            renderCategories();
+            await checkServerStatus();
+        };
+
+        function renderSampleMessages() {
+            const container = document.getElementById('sampleMessages');
+            container.innerHTML = sampleMessages.map(msg => `
+                <button
+                    onclick="useSample('${msg.replace(/'/g, "\\'")}')"
+                    class="text-left px-4 py-2 bg-gray-50 hover:bg-blue-50 border border-gray-200 hover:border-blue-300 rounded-lg text-sm text-gray-700 transition-all"
+                >
+                    ${msg}
+                </button>
+            `).join('');
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('categoriesList');
+            container.innerHTML = Object.keys(categoryIcons).map(category => `
+                <div class="flex items-center space-x-3 px-4 py-3 rounded-xl border-2 ${categoryColors[category]}">
+                    <span class="text-2xl">${categoryIcons[category]}</span>
+                    <span class="font-medium">${category}</span>
+                </div>
+            `).join('');
+        }
+
+        async function checkServerStatus() {
+            try {
+                const response = await fetch(`${API_URL}/`);
+                const data = await response.json();
+                
+                if (data.status === 'running' && data.model_loaded) {
+                    document.getElementById('status').innerHTML = `
+                        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                        <span class="text-sm font-medium text-green-700">Model Ready</span>
+                    `;
+                } else {
+                    throw new Error('Model not loaded');
+                }
+            } catch (error) {
+                document.getElementById('status').innerHTML = `
+                    <div class="w-2 h-2 bg-red-500 rounded-full"></div>
+                    <span class="text-sm font-medium text-red-700">Server Offline</span>
+                `;
+                alert('⚠️ Backend server is not running!\n\nPlease start the server with: python app.py');
+            }
+        }
+
+        function useSample(message) {
+            document.getElementById('messageInput').value = message;
+        }
+
+        async function predict() {
+            const message = document.getElementById('messageInput').value.trim();
+            
+            if (!message) {
+                alert('Please enter a transaction message');
+                return;
+            }
+
+            const btn = document.getElementById('predictBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<div class="spinner"></div><span>Analyzing...</span>';
+
+            try {
+                const response = await fetch(`${API_URL}/api/predict`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    displayResult(message, data);
+                    addToHistory(message, data);
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (error) {
+                alert('Failed to connect to server. Make sure the backend is running!');
+                console.error(error);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<span>Categorize Transaction</span>';
+            }
+        }
+
+        function displayResult(message, data) {
+            const resultCard = document.getElementById('resultCard');
+            const confidence = data.confidence;
+            
+            document.getElementById('resultMessage').textContent = message;
+            document.getElementById('resultIcon').textContent = categoryIcons[data.category];
+            document.getElementById('resultCategory').textContent = data.category;
+            document.getElementById('resultConfidence').textContent = (confidence * 100).toFixed(1) + '%';
+            
+            // Set confidence color
+            let confidenceColor = confidence >= 0.9 ? 'text-green-600' : 
+                                 confidence >= 0.75 ? 'text-yellow-600' : 'text-orange-600';
+            document.getElementById('resultConfidence').className = `text-3xl font-bold ${confidenceColor}`;
+            
+            // Set confidence label and bar
+            let confidenceLabel = confidence >= 0.9 ? 'High' : 
+                                 confidence >= 0.75 ? 'Medium' : 'Low';
+            let barColor = confidence >= 0.9 ? 'bg-green-500' : 
+                          confidence >= 0.75 ? 'bg-yellow-500' : 'bg-orange-500';
+            
+            document.getElementById('confidenceLabel').textContent = confidenceLabel;
+            document.getElementById('confidenceLabel').className = `font-semibold ${confidenceColor}`;
+            
+            const bar = document.getElementById('confidenceBar');
+            bar.className = `h-full transition-all duration-1000 ${barColor}`;
+            bar.style.width = (confidence * 100) + '%';
+            
+            resultCard.classList.remove('hidden');
+        }
+
+        function addToHistory(message, data) {
+            const timestamp = new Date().toLocaleTimeString();
+            history.unshift({ message, ...data, timestamp });
+            
+            if (history.length > 10) history.pop();
+            
+            const historyCard = document.getElementById('historyCard');
+            const historyList = document.getElementById('historyList');
+            
+            historyCard.classList.remove('hidden');
+            historyList.innerHTML = history.map(item => `
+                <div class="border border-gray-200 rounded-lg p-3 hover:bg-gray-50 transition-all">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="px-3 py-1 rounded-full text-sm font-medium ${categoryColors[item.category]}">
+                            ${categoryIcons[item.category]} ${item.category}
+                        </span>
+                        <span class="text-xs text-gray-500">${item.timestamp}</span>
+                    </div>
+                    <p class="text-sm text-gray-600 truncate">${item.message}</p>
+                    <p class="text-xs text-gray-500 mt-1">
+                        ${(item.confidence * 100).toFixed(1)}% confidence
+                    </p>
+                </div>
+            `).join('');
+        }
+
+        function clearAll() {
+            document.getElementById('messageInput').value = '';
+            document.getElementById('resultCard').classList.add('hidden');
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('messageInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                predict();
+            }
+        });
+    </script>
+</body>
+</html>

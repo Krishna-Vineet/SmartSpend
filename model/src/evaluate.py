@@ -6,7 +6,8 @@ import seaborn as sns
 import matplotlib.pyplot as plt
 
 from src.preprocess import clean_text
-from src.model import load_model
+from src.model import SmartSpendClassifier
+
 from src.dataset import TransactionDataset
 from src.model import SmartSpendClassifier
 

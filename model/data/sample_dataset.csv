@@ -1,0 +1,121 @@
+id,message_text,category
+1,₹450 spent at Zomato on HDFC Credit Card,Food
+2,₹320 paid at Swiggy via ICICI Debit Card,Food
+3,₹550 billed at Domino's using SBI Credit Card,Food
+4,₹780 spent at McDonald's on HDFC Credit Card,Food
+5,₹650 paid at KFC via PhonePe,Food
+6,₹430 paid at Cafe Coffee Day using Google Pay,Food
+7,₹900 billed at Burger King on ICICI Debit Card,Food
+8,₹1200 paid at Pizza Hut via HDFC Card,Food
+9,₹350 spent at Subway using PhonePe,Food
+10,₹500 billed at Barista Coffee on ICICI Card,Food
+11,₹470 spent at Swiggy via HDFC Card,Food
+12,₹360 paid at Domino's using PhonePe,Food
+13,₹810 billed at McDonald's via ICICI Debit Card,Food
+14,₹590 spent at KFC using Google Pay,Food
+15,₹420 paid at Cafe Coffee Day via HDFC Card,Food
+16,₹980 billed at Burger King using PhonePe,Food
+17,₹1100 spent at Pizza Hut via ICICI Card,Food
+18,₹370 paid at Subway using HDFC Card,Food
+19,₹520 billed at Barista Coffee via PhonePe,Food
+20,₹600 spent at Swiggy using ICICI Card,Food
+21,₹1350 paid to BESCOM via PhonePe,Utilities
+22,₹420 gas bill paid to GAIL India using Google Pay,Utilities
+23,₹699 Vodafone Idea recharge processed via HDFC Card,Utilities
+24,₹980 paid for electricity bill to BSES via ICICI Card,Utilities
+25,₹650 water bill paid via PhonePe,Utilities
+26,₹1200 broadband bill paid using HDFC Debit Card,Utilities
+27,₹800 paid to Reliance Energy via Google Pay,Utilities
+28,₹550 paid to Tata Power through PhonePe,Utilities
+29,₹1400 paid for municipal taxes via ICICI Card,Utilities
+30,₹670 paid for mobile recharge using HDFC Card,Utilities
+31,₹710 paid to BESCOM via Google Pay,Utilities
+32,₹460 gas bill paid to GAIL India using PhonePe,Utilities
+33,₹720 Vodafone Idea recharge via ICICI Card,Utilities
+34,₹890 electricity bill paid to BSES using HDFC Card,Utilities
+35,₹620 water bill paid via PhonePe,Utilities
+36,₹1250 broadband bill paid using ICICI Card,Utilities
+37,₹830 paid to Reliance Energy via HDFC Card,Utilities
+38,₹570 paid to Tata Power through Google Pay,Utilities
+39,₹1320 municipal taxes paid via PhonePe,Utilities
+40,₹690 mobile recharge paid using ICICI Card,Utilities
+41,₹25000 salary credited from TCS Ltd,Income
+42,₹1200 cashback received from Paytm Wallet,Income
+43,₹5000 refunded by Amazon,Income
+44,₹15000 salary credited from Infosys Ltd,Income
+45,₹1800 bonus credited from HDFC Bank,Income
+46,₹3200 dividend received from ICICI Prudential,Income
+47,₹1000 credited from freelance work via PayPal,Income
+48,₹4500 salary credited from Wipro Ltd,Income
+49,₹2000 cashback received from PhonePe,Income
+50,₹3500 salary credited from Cognizant Ltd,Income
+51,₹26000 salary credited from TCS Ltd,Income
+52,₹1300 cashback received from Paytm Wallet,Income
+53,₹5200 refunded by Amazon,Income
+54,₹15500 salary credited from Infosys Ltd,Income
+55,₹1900 bonus credited from HDFC Bank,Income
+56,₹3300 dividend received from ICICI Prudential,Income
+57,₹1100 credited from freelance work via PayPal,Income
+58,₹4800 salary credited from Wipro Ltd,Income
+59,₹2200 cashback received from PhonePe,Income
+60,₹3600 salary credited from Cognizant Ltd,Income
+61,₹1200 paid at Amazon via UPI,Shopping
+62,₹799 billed at Myntra through HDFC Card,Shopping
+63,₹450 spent at Paytm Mall via Google Pay,Shopping
+64,₹999 paid at Flipkart using ICICI Card,Shopping
+65,₹1500 billed at Big Bazaar via HDFC Debit Card,Shopping
+66,₹650 paid at Snapdeal using PhonePe,Shopping
+67,₹890 spent at Nykaa through ICICI Card,Shopping
+68,₹1200 billed at Ajio using Google Pay,Shopping
+69,₹560 paid at Tata CLiQ via HDFC Card,Shopping
+70,₹780 paid at Croma using PhonePe,Shopping
+71,₹1300 paid at Amazon via Google Pay,Shopping
+72,₹850 billed at Myntra using ICICI Card,Shopping
+73,₹490 spent at Paytm Mall via HDFC Card,Shopping
+74,₹1050 paid at Flipkart using PhonePe,Shopping
+75,₹1550 billed at Big Bazaar via ICICI Card,Shopping
+76,₹700 paid at Snapdeal using HDFC Card,Shopping
+77,₹920 spent at Nykaa via Google Pay,Shopping
+78,₹1250 billed at Ajio using ICICI Card,Shopping
+79,₹600 paid at Tata CLiQ using PhonePe,Shopping
+80,₹810 paid at Croma via HDFC Card,Shopping
+81,₹4500 transferred to SBI Account XXXX 2345,Transfers
+82,₹2000 sent to Rahul via Google Pay,Transfers
+83,₹10000 IMPS transfer to Axis Bank,Transfers
+84,₹3500 transferred to ICICI Account XXXX 9876,Transfers
+85,₹7000 sent to Priya via PhonePe,Transfers
+86,₹2500 transferred to HDFC Account XXXX 1234,Transfers
+87,₹4000 sent to Ravi using Google Pay,Transfers
+88,₹1500 IMPS transfer to Kotak Bank,Transfers
+89,₹6000 transferred to PNB Account XXXX 4321,Transfers
+90,₹3200 sent to Anil via PhonePe,Transfers
+91,₹4800 transferred to SBI Account XXXX 5678,Transfers
+92,₹2500 sent to Ramesh via Google Pay,Transfers
+93,₹11000 IMPS transfer to Axis Bank,Transfers
+94,₹3600 transferred to ICICI Account XXXX 5432,Transfers
+95,₹7500 sent to Priya via PhonePe,Transfers
+96,₹2700 transferred to HDFC Account XXXX 6789,Transfers
+97,₹4300 sent to Ravi using Google Pay,Transfers
+98,₹1800 IMPS transfer to Kotak Bank,Transfers
+99,₹6500 transferred to PNB Account XXXX 8765,Transfers
+100,₹3400 sent to Anil via PhonePe,Transfers
+101,₹680 paid at Uber Rides using UPI,Travel
+102,₹1200 ride fare paid to Ola Cabs via HDFC Card,Travel
+103,₹450 metro card recharge using PhonePe,Travel
+104,₹350 paid at RedBus via Google Pay,Travel
+105,₹800 spent on IRCTC train booking via ICICI Card,Travel
+106,₹1500 taxi fare paid at Meru Cabs using HDFC Card,Travel
+107,₹620 paid at Rapido using PhonePe,Travel
+108,₹700 paid at GoAir flight booking via Google Pay,Travel
+109,₹1200 paid at Indigo Airlines using ICICI Card,Travel
+110,₹400 paid at local bus fare using HDFC Card,Travel
+111,₹750 paid at Uber Rides via PhonePe,Travel
+112,₹1300 ride fare paid to Ola Cabs via ICICI Card,Travel
+113,₹500 metro card recharge using Google Pay,Travel
+114,₹400 paid at RedBus via HDFC Card,Travel
+115,₹850 spent on IRCTC train booking via PhonePe,Travel
+116,₹1550 taxi fare paid at Meru Cabs using ICICI Card,Travel
+117,₹700 paid at Rapido via HDFC Card,Travel
+118,₹780 paid at GoAir flight booking using PhonePe,Travel
+119,₹1250 paid at Indigo Airlines via Google Pay,Travel
+120,₹450 paid at local bus fare using ICICI Card,Travel

@@ -1,10 +1,10 @@
 import torch
 from transformers import DistilBertTokenizer
-from model import SmartSpendClassifier
+from src.model import SmartSpendClassifier
 import matplotlib.pyplot as plt
 
 tokenizer = DistilBertTokenizer.from_pretrained("distilbert-base-uncased")
-model = SmartSpendClassifier(7)
+model = SmartSpendClassifier(6)
 model.load_state_dict(torch.load("model.bin"))
 model.eval()
 
